@@ -12,9 +12,12 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+RUN adduser --disabled-password --no-create-home django-user
 
-RUN chmod +x entrypoint.sh
+COPY . .
+RUN chmod +x entrypoint.sh && chown -R django-user:django-user /app
+
+USER django-user
 
 EXPOSE 8000
 
