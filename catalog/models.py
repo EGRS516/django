@@ -5,6 +5,9 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 class Category(models.Model):
+    """
+    Representa una categoría de productos en el catálogo.
+    """
     name = models.CharField(max_length=255, unique=True)
     slug = models.SlugField(max_length=255, unique=True)
     
@@ -15,6 +18,9 @@ class Category(models.Model):
         return self.name
 
 class Product(models.Model):
+    """
+    Representa un producto individual con soporte para búsqueda de texto completo.
+    """
     category = models.ForeignKey(Category, related_name='products', on_delete=models.CASCADE)
     name = models.CharField(max_length=255)
     slug = models.SlugField(max_length=255, unique=True)
@@ -30,7 +36,7 @@ class Product(models.Model):
     class Meta:
         ordering = ['-created_at']
         indexes = [
-            # Índice GIN para búsquedas de texto completo ultra rápidas en miles de productos
+            # Índice GIN para búsquedas de texto completo ultra rápidas
             GinIndex(fields=['search_vector']),
         ]
 

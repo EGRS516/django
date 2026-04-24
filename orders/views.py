@@ -16,7 +16,7 @@ class OrderViewSet(mixins.CreateModelMixin, mixins.RetrieveModelMixin, mixins.Li
 
     def get_queryset(self):
         # Customers ven sus ordenes, managers/admins ven todas
-        if self.request.user.is_manager():
+        if self.request.user.is_manager:
             return Order.objects.all()
         return Order.objects.filter(user=self.request.user)
 

@@ -3,6 +3,9 @@ from django.db import transaction
 from catalog.models import Product
 
 class Stock(models.Model):
+    """
+    Gestiona la cantidad disponible de un producto específico.
+    """
     product = models.OneToOneField(Product, related_name='stock', on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)

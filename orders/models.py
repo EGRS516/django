@@ -4,6 +4,9 @@ from catalog.models import Product
 from decimal import Decimal
 
 class BaseCoupon(models.Model):
+    """
+    Modelo base para cupones de descuento.
+    """
     code = models.CharField(max_length=50, unique=True)
     discount_percentage = models.DecimalField(max_digits=5, decimal_places=2, help_text="Ej: 10.00 para 10%")
     valid_from = models.DateTimeField()
@@ -16,6 +19,9 @@ class BaseCoupon(models.Model):
         abstract = True
 
     def is_valid(self):
+        """
+        Verifica si el cupón es válido en la fecha actual y tiene usos disponibles.
+        """
         from django.utils import timezone
         now = timezone.now()
         return self.active and self.valid_from <= now <= self.valid_to and self.current_uses < self.max_uses
@@ -25,6 +31,9 @@ class Coupon(BaseCoupon):
         ordering = ['-valid_from']
 
 class Order(models.Model):
+    """
+    Representa un pedido realizado por un usuario.
+    """
     class Status(models.TextChoices):
         PENDING = 'PENDING', 'Pending'
         COMPLETED = 'COMPLETED', 'Completed'
@@ -43,6 +52,9 @@ class Order(models.Model):
         return f"Order {self.id} by {self.user.username}"
 
 class OrderItem(models.Model):
+    """
+    Representa un producto individual dentro de un pedido.
+    """
     order = models.ForeignKey(Order, related_name='items', on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.PROTECT)
     quantity = models.PositiveIntegerField(default=1)
